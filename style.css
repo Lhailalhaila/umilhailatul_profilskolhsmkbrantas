@@ -1,0 +1,422 @@
+/* ==========================================================================
+   1. CORE DESIGN SYSTEMS (LATAR PUTIH/BIRU & FONT HITAM - TANPA IKON)
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background-color: #ffffff; /* Latar Utama: Putih */
+  color: #000000; /* Font Utama: Hitam */
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Pengaturan Semua Elemen yang Bisa Dipencet */
+a, button, .clickable-card {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.py-section {
+  padding: 80px 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.section-tag {
+  color: #1e3a8a; /* Biru */
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  font-weight: 800;
+}
+
+.section-title {
+  font-size: 36px;
+  color: #000000; /* Hitam */
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   2. NAVIGASI / NAVBAR (LATAR BIRU, TEKS PUTIH)
+   ========================================================================== */
+.navbar {
+  background-color: #1e3a8a; /* Latar: Biru */
+  color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-bottom: 4px solid #000000;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  width: 45px;
+  height: 45px;
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 2px;
+  border: 2px solid #000000;
+}
+
+.logo-title {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.logo-subtitle {
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.nav-links {
+  display: none;
+  gap: 15px;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+/* BISA DIPENCET: Link Navigasi berubah jadi HITAM BOLD */
+.nav-links a {
+  padding: 10px 18px;
+  border-radius: 8px;
+  color: #ffffff;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+  background-color: #000000; 
+  transform: translateY(-2px);
+  font-weight: 900;
+}
+
+.menu-toggle {
+  display: block;
+  background: none;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.menu-toggle:hover {
+  background-color: #000000;
+  border-color: #000000;
+}
+
+@media (min-width: 992px) {
+  .nav-links { display: flex; align-items: center; }
+  .menu-toggle { display: none; }
+}
+
+/* Mobile Menu Aktif */
+.nav-links.active {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #1e3a8a;
+  padding: 30px 0;
+  gap: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  border-bottom: 4px solid #000000;
+}
+
+/* ==========================================================================
+   3. HERO SECTION (LATAR BIRU)
+   ========================================================================== */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, #1e3a8a 0%, #0a1945 100%); /* Latar: Biru */
+  color: #ffffff;
+  padding: 140px 0;
+  text-align: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+.hero-title {
+  font-size: 50px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero-desc {
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+  color: #e2e8f0;
+  font-size: 18px;
+}
+
+/* ==========================================================================
+   4. BUTTON INTERAKTIF
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  padding: 16px 36px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 3px solid transparent;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Tombol Utama Putih -> Berubah jadi Hitam Bold */
+.btn-primary {
+  background-color: #ffffff;
+  color: #1e3a8a;
+  border-color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Tombol Outline Garis -> Berubah jadi Putih Total & Teks Hitam */
+.btn-outline {
+  border-color: #ffffff;
+  color: #ffffff;
+  background-color: transparent;
+  margin-left: 15px;
+}
+
+.btn-outline:hover {
+  background-color: #ffffff;
+  color: #000000;
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* ==========================================================================
+   5. PROFIL SECTION (LATAR PUTIH, FONT HITAM)
+   ========================================================================== */
+.profil {
+  background-color: #ffffff; /* Latar: Putih */
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+}
+
+.section-desc {
+  color: #000000; /* Teks Hitam */
+  margin-bottom: 25px;
+}
+
+.foto-frame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 320px;
+  border: 4px solid #000000;
+}
+
+.foto-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.foto-frame:hover img {
+  transform: scale(1.05);
+}
+
+/* Card Visi Misi (Latar Biru Lembut) */
+.card-visi {
+  background-color: #eff6ff; /* Latar: Biru Muda */
+  padding: 40px;
+  border-radius: 16px;
+  border: 3px solid #1e3a8a;
+}
+
+.card-visi h5 {
+  font-size: 22px;
+  color: #1e3a8a;
+  margin-bottom: 15px;
+  font-weight: 900;
+}
+
+.visi-text {
+  font-style: italic;
+  font-size: 16px;
+  color: #000000; /* Teks Hitam */
+  font-weight: 600;
+  border-left: 4px solid #000000;
+  padding-left: 15px;
+  margin-bottom: 30px;
+}
+
+.text-list {
+  list-style-type: square;
+  padding-left: 20px;
+  color: #000000; /* Teks Hitam */
+  font-weight: 700;
+}
+
+.text-list li {
+  margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   6. JURUSAN SECTION (LATAR BIRU MUDA & KARTU INTERAKTIF)
+   ========================================================================== */
+.jurusan {
+  background-color: #f0f7ff; /* Latar: Biru Muda */
+  border-top: 2px solid #e2e8f0;
+}
+
+.jurusan-subtitle {
+  color: #000000;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+  margin-top: 40px;
+}
+
+@media (min-width: 768px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 992px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* BISA DIPENCET: Kartu Jurusan Premium */
+.card-jurusan {
+  background-color: #ffffff; /* Latar Card: Putih */
+  border-radius: 12px;
+  border: 3px solid #1e3a8a; /* Border Biru Awal */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+/* HOVER KARTU: Berubah menjadi Bold Hitam Total */
+.card-jurusan:hover {
+  transform: translateY(-8px);
+  border-color: #000000; /* Berubah jadi Hitam Tegas */
+  background-color: #ffffff;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card-body {
+  padding: 30px;
+}
+
+.card-body h5 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: #1e3a8a; /* Judul Jurusan Awal Biru */
+  font-weight: 900;
+  transition: color 0.3s;
+}
+
+/* Saat kartu dihover, judul dalam ikut menebal hitam */
+.card-jurusan:hover .card-body h5 {
+  color: #000000;
+}
+
+.card-body p {
+  font-size: 15px;
+  color: #000000; /* Teks Deskripsi Hitam */
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   7. SCROLL TO TOP & FOOTER (LATAR HITAM)
+   ========================================================================== */
+.scroll-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #1e3a8a;
+  color: #ffffff;
+  border: 2px solid #1e3a8a;
+  padding: 12px 18px;
+  font-weight: 900;
+  font-size: 12px;
+  border-radius: 6px;
+  display: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+
+.scroll-to-top:hover {
+  background-color: #000000; /* Berubah jadi Hitam */
+  border-color: #000000;
+  transform: translateY(-4px);
+}
+
+.footer {
+  background-color: #000000; /* Latar: Hitam */
+  color: #ffffff;
+  text-align: center;
+  padding: 40px 0;
+  font-size: 14px;
+  font-weight: 700;
+  border-top: 4px solid #1e3a8a;
+}
+
+
+.btn-daftar {
+  background-color: #ffffff;
+  color: #163a70 !important;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
